@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passpact"
+version = "0.3.0.dev0"
+description = "Frozen, resumable, evidence-backed deterministic test matrices"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+passpact = "passpact:main"
+passpact-mcp = "passpact_mcp:main"
+
+[project.optional-dependencies]
+# The SDK itself needs Python 3.11 or later.
+mcp = ["mcp>=2.4.1,<3"]
+
+[tool.setuptools]
+py-modules = ["passpact", "passpact_adapter", "passpact_contract", "passpact_mcp"]

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "build_id": "toy-example-1",
+  "provenance": ["examples/toy_harness.py"],
+  "jobs": [
+    {"id": "seed-101", "seed": 101, "argv": ["python", "examples/toy_harness.py", "pass"], "checks": {"passed": {"min": 10}}, "timeout_seconds": 30},
+    {"id": "seed-202", "seed": 202, "argv": ["python", "examples/toy_harness.py", "retry"], "checks": {"passed": {"min": 10}}, "timeout_seconds": 30}
+  ]
+}

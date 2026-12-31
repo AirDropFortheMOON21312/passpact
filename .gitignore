@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.*-venv/
+build/
+dist/
+wheelhouse/
+*.egg-info/
+demo-run*/
+run/
+run-*/
+.env
+.env.*
+*.log
+*.zip
+.claude/
+# Internal reviews, raw logs, samples and checkpoints: only the sample report is public.
+docs/*
+!docs/EXAMPLE-REPORT.md
+
+# Local secrets and credentials must never be tracked.
+credentials.json
+.credentials*
+*.pem
+*.key
+*.p12
+*.pfx

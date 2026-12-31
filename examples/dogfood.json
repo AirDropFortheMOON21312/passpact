@@ -1,0 +1,41 @@
+{
+  "version": 3,
+  "build_id": "passpact-dogfood-subset",
+  "provenance": ["passpact.py", "passpact_adapter.py", "passpact_contract.py"],
+  "policy": {
+    "mode": "strict",
+    "protected_paths": ["test_passpact.py", "examples/toy_harness.py", "pyproject.toml", ".github/workflows/tests.yml"]
+  },
+  "jobs": [
+    {
+      "id": "core-subset",
+      "seed": 0,
+      "argv": [
+        "python",
+        "test_passpact.Acceptance.test_init_no_overwrite",
+        "test_passpact.Acceptance.test_manifest_corruption",
+        "test_passpact.Acceptance.test_evidence_corruption",
+        "test_passpact.Acceptance.test_pending_failure_resume_no_overwrite"
+      ],
+      "timeout_seconds": 120,
+      "checks": {
+        "passed": {"min": 4, "max": 4},
+        "deselected": {"max": 0},
+        "xpassed": {"max": 0},
+        "xfailed": {"max": 0},
+        "skipped": {"max": 0},
+        "failed": {"max": 0},
+        "error": {"max": 0}
+      },
+      "tests": {
+        "runner": "unittest",
+        "node_ids": [
+          "test_passpact.Acceptance.test_init_no_overwrite",
+          "test_passpact.Acceptance.test_manifest_corruption",
+          "test_passpact.Acceptance.test_evidence_corruption",
+          "test_passpact.Acceptance.test_pending_failure_resume_no_overwrite"
+        ]
+      }
+    }
+  ]
+}
